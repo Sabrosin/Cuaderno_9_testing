@@ -4,6 +4,7 @@ import pytest
 from practica_pytest.carrito import Carrito
 
 
+
 # FIXTURE 1: preparar un carrito vacío
 @pytest.fixture
 def carrito_vacio():
@@ -32,3 +33,5 @@ def carrito_con_descuento_pendiente ():
     carrito.agregar("Zapatillas", 80000, 1)
     
     return carrito
+
+
