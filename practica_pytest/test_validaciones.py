@@ -1,7 +1,9 @@
 import pytest
 
-from app_practica_pytest.validaciones import es_celular_colombiano, es_correo_valido
+from practica_pytest.validaciones import es_celular_colombiano, es_correo_valido
 
+# @pytest.mark.parametrize: se usa para ejecutar la misma prueba con 
+# diferentes entradas y resultados esperados
 
 @pytest.mark.parametrize(
     "correo, esperado",

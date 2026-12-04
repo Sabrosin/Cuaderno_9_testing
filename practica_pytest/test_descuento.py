@@ -1,7 +1,8 @@
 
 import pytest
 
-from app_practica_pytest.descuentos import aplicar_descuento
+from practica_pytest.descuentos import aplicar_descuento
+
 
 
 # PRUEBA 1: descuento del 10 %
