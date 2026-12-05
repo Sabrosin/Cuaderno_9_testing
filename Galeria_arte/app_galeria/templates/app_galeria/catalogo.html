@@ -1,70 +1,128 @@
 
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Galería de Arte</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-            background: #f4f4f4;
-        }
 
-        h1 {
-            text-align: center;
-        }
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-        .galeria {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
-        }
-
-        .tarjeta {
-            background: white;
-            padding: 15px;
-            border-radius: 10px;
-        }
-
-        .tarjeta img {
-            width: 100%;
-            height: 260px;
-            object-fit: contain;
-        }
-
-        a {
-            color: #174ea6;
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'app_galeria/css/estilos.css' %}">
 </head>
+
 <body>
 
-    <h1>Galería de Arte</h1>
-    <p>Descubre algunas de las pinturas más famosas de la historia.</p>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'catalogo' %}">
+                Galería de Arte
+            </a>
 
-    <div class="galeria">
-        {% for pintura in pinturas %}
-            <div class="tarjeta">
+            <span class="navbar-text text-light">
+                Un espacio para el arte y la historia
+            </span>
+        </div>
+    </nav>
 
-                {% if pintura.imagen %}
-                    <img src="{{ pintura.imagen.url }}" alt="{{ pintura.titulo }}">
-                {% endif %}
+    <!-- ENCABEZADO -->
+    <section class="encabezado">
+        <div class="container">
+            <h1>Descubre el arte universal</h1>
 
-                <h2>{{ pintura.titulo }}</h2>
-                <p><strong>Pintor:</strong> {{ pintura.pintor.nombre }}</p>
-                <p><strong>Año:</strong> {{ pintura.anio }}</p>
+            <p>
+                Explora las grandes obras y conoce a los artistas
+                que marcaron la historia.
+            </p>
+        </div>
+    </section>
 
-                <a href="{% url 'detalle_pintura' pintura.pk %}">
-                    Ver detalles
-                </a>
+    <!-- CATÁLOGO -->
+    <main class="container my-5">
 
-            </div>
-        {% empty %}
-            <p>No hay pinturas disponibles.</p>
-        {% endfor %}
-    </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">Nuestra colección</h2>
+
+            <span class="badge text-bg-dark">
+                {{ pinturas|length }} obras disponibles
+            </span>
+        </div>
+
+        <div class="row g-4">
+
+            {% for pintura in pinturas %}
+
+                <div class="col-sm-6 col-lg-4">
+
+                    <div class="card tarjeta-pintura">
+
+                        {% if pintura.imagen %}
+                            <img
+                                src="{{ pintura.imagen.url }}"
+                                class="imagen-pintura"
+                                alt="{{ pintura.titulo }}"
+                            >
+                        {% else %}
+                            <div class="imagen-pintura d-flex justify-content-center align-items-center">
+                                <span class="texto-secundario">
+                                    Imagen no disponible
+                                </span>
+                            </div>
+                        {% endif %}
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title">
+                                {{ pintura.titulo }}
+                            </h5>
+
+                            <p class="texto-secundario mb-1">
+                                {{ pintura.pintor.nombre }}
+                            </p>
+
+                            <p class="texto-secundario">
+                                {{ pintura.anio }}
+                            </p>
+
+                            <a
+                                href="{% url 'detalle_pintura' pintura.pk %}"
+                                class="btn btn-arte mt-auto"
+                            >
+                                Ver obra
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12 text-center py-5">
+                    <h4>No hay pinturas disponibles</h4>
+                    <p class="texto-secundario">
+                        Próximamente agregaremos nuevas obras.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <p class="mb-0">
+            © 2026 Galería de Arte | Proyecto desarrollado con Django
+        </p>
+    </footer>
 
 </body>
 </html>
