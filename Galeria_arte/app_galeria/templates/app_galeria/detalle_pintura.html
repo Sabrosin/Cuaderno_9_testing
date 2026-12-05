@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ pintura.titulo }}</title>
+</head>
+<body>
+
+    <h1>{{ pintura.titulo }}</h1>
+
+    {% if pintura.imagen %}
+        <img
+            src="{{ pintura.imagen.url }}"
+            alt="{{ pintura.titulo }}"
+            style="max-width: 400px;"
+        >
+    {% endif %}
+
+    <p><strong>Pintor:</strong> {{ pintura.pintor.nombre }}</p>
+    <p><strong>Nacionalidad:</strong> {{ pintura.pintor.nacionalidad }}</p>
+    <p><strong>Año de la obra:</strong> {{ pintura.anio }}</p>
+    <p><strong>Técnica:</strong> {{ pintura.tecnica }}</p>
+    <p><strong>Descripción:</strong> {{ pintura.descripcion }}</p>
+
+    <a href="{% url 'catalogo' %}">Volver al catálogo</a>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Arte</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+        }
+
+        a {
+            color: #174ea6;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Galería de Arte</h1>
+    <p>Descubre algunas de las pinturas más famosas de la historia.</p>
+
+    <div class="galeria">
+        {% for pintura in pinturas %}
+            <div class="tarjeta">
+
+                {% if pintura.imagen %}
+                    <img src="{{ pintura.imagen.url }}" alt="{{ pintura.titulo }}">
+                {% endif %}
+
+                <h2>{{ pintura.titulo }}</h2>
+                <p><strong>Pintor:</strong> {{ pintura.pintor.nombre }}</p>
+                <p><strong>Año:</strong> {{ pintura.anio }}</p>
+
+                <a href="{% url 'detalle_pintura' pintura.pk %}">
+                    Ver detalles
+                </a>
+
+            </div>
+        {% empty %}
+            <p>No hay pinturas disponibles.</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

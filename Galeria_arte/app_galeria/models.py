@@ -27,8 +27,10 @@ class Pintura(models.Model):
         blank=True
     )
 
-    imagen_url = models.URLField(
-        blank=True
+    imagen = models.ImageField(
+        upload_to='pinturas/',
+        blank=True,
+        null=True
     )
 
     disponible = models.BooleanField(
